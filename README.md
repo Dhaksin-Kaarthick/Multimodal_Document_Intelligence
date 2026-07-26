@@ -1,431 +1,364 @@
-# 🚀 Multimodal Document Intelligence Platform
+# 🧠 Multimodal Document Intelligence Platform
+### Enterprise-Grade Cloud-Native RAG & Vision Intelligence System
 
-> **Enterprise-grade AI-powered Document Intelligence System** built with **Retrieval-Augmented Generation (RAG)**, **Vision-Language Models (VLMs)**, and a modern asynchronous backend. The platform enables users to upload complex PDFs and standalone images, ask natural language questions, and receive grounded answers with contextual evidence.
+<p align="center">
 
-Designed with production-oriented architecture rather than a simple proof-of-concept, the system combines OCR, document layout understanding, multimodal reasoning, vector search, and secure user management into a scalable full-stack application.
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
+![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20Database-FF4B4B?logo=qdrant&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM%20Gateway-purple)
+![License](https://img.shields.io/badge/License-MIT-success)
+![Architecture](https://img.shields.io/badge/Architecture-Microservices-orange)
 
----
-
-# ✨ Key Features
-
-* 📄 Intelligent PDF and image understanding
-* 🤖 Vision-Language Model (Gemma3:4B) integration
-* 🔍 Hybrid Retrieval-Augmented Generation (RAG)
-* 🧠 Dense semantic vector search using Qdrant
-* 📊 Table, chart, and diagram understanding
-* 👥 Multi-user isolated document collections
-* 🔐 JWT Authentication with secure password hashing
-* ⚡ Asynchronous FastAPI backend
-* 🌙 Responsive Soft-UI dashboard
-* 🌐 Cross-browser optimized (Chrome + Brave)
+</p>
 
 ---
 
-# 📌 Problem Statement
+## 📌 Overview
 
-Enterprise documents rarely contain plain text alone. Most include:
+Modern enterprises handle thousands of unstructured documents containing text, tables, diagrams, charts, scanned pages, and images. Traditional document search systems fail to understand the semantic relationships between these different data modalities.
 
-* Complex layouts
-* Multi-column pages
-* Tables
-* Charts
-* Diagrams
-* Embedded figures
-* Scanned images
+This platform solves that problem by combining **Retrieval-Augmented Generation (RAG)**, **multimodal vision models**, **vector search**, and **cloud-native AI inference** into a single enterprise-ready architecture.
 
-Traditional PDF parsers often lose document structure, resulting in inaccurate retrieval and hallucinated LLM responses.
+Instead of simply extracting text, the platform understands document structure, analyzes visual content, creates semantic embeddings, and enables conversational question answering with contextual citations.
 
-This platform solves that problem by combining **layout-aware parsing**, **multimodal vision inference**, and **semantic retrieval**, allowing users to interact naturally with complex documents while maintaining contextual accuracy.
+The entire pipeline is containerized, scalable, and designed for production deployment.
 
 ---
 
-# 🏗 System Architecture
+# 🚀 Key Features
 
-```text
-                User Upload
-                     │
-          PDF / Image Document
-                     │
-     ┌───────────────┴────────────────┐
-     │                                │
-PyMuPDF                      pdfplumber
-(Text + Layout)             (Tables)
-     │                                │
-     └───────────────┬────────────────┘
-                     │
-        Layout Reconstruction
-                     │
-      Embedded Images / Graphics
-                     │
-      Ollama (Gemma3:4B Vision)
-                     │
-      Visual Semantic Description
-                     │
-      Combined Document Context
-                     │
-     Intelligent Text Chunking
-                     │
-      Embedding Generation
-                     │
-          Qdrant Vector DB
-                     │
-      Semantic Similarity Search
-                     │
-      Retrieved Context Injection
-                     │
-          Large Language Model
-                     │
-        Grounded AI Response
+### 📄 Intelligent Document Parsing
+
+- High-fidelity PDF extraction using PyMuPDF
+- Preserves document hierarchy and formatting
+- Handles large enterprise documents efficiently
+- Automatic text segmentation for semantic retrieval
+
+---
+
+### 🖼️ Multimodal Vision Intelligence
+
+Supports:
+
+- Engineering diagrams
+- Architecture images
+- Charts
+- Flow diagrams
+- Technical illustrations
+- Standalone images inside PDFs
+
+Images are securely routed through OpenRouter to state-of-the-art multimodal models for contextual understanding.
+
+---
+
+### 🧠 Semantic Retrieval Engine
+
+Instead of keyword matching, the platform performs meaning-based retrieval using dense vector embeddings.
+
+Features include:
+
+- Intelligent chunking
+- High-dimensional embeddings
+- Semantic similarity search
+- Context-aware retrieval
+- Low latency querying
+
+---
+
+### 💬 Conversational AI
+
+Users can ask natural language questions such as:
+
+> "Summarize this contract."
+
+> "Explain Figure 4."
+
+> "What architecture is shown in this diagram?"
+
+> "Compare sections 3 and 7."
+
+The platform retrieves only the most relevant context before generating grounded responses.
+
+---
+
+### ⚡ Enterprise Performance
+
+Designed for production workloads.
+
+Features include:
+
+- Streaming uploads
+- Memory-efficient processing
+- Asynchronous APIs
+- Containerized deployment
+- Independent backend services
+- Cloud-based inference
+
+---
+
+# 🏗️ System Architecture
+
+```
+                ┌────────────────────┐
+                │    User Uploads    │
+                │ PDF / Image / Scan │
+                └─────────┬──────────┘
+                          │
+                          ▼
+             ┌────────────────────────┐
+             │  PDF Parsing Pipeline  │
+             │      (PyMuPDF)         │
+             └─────────┬──────────────┘
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+          ▼                         ▼
+  Text Extraction          Image Extraction
+          │                         │
+          ▼                         ▼
+ Intelligent Chunking     Vision Processing
+          │                         │
+          └────────────┬────────────┘
+                       ▼
+            OpenRouter AI Gateway
+        (Embeddings + Vision Models)
+                       │
+                       ▼
+            Qdrant Vector Database
+                       │
+                       ▼
+          Retrieval-Augmented Search
+                       │
+                       ▼
+             FastAPI Response Layer
+                       │
+                       ▼
+                Interactive UI
 ```
 
 ---
 
-# ⚙ Processing Pipeline
+# ⚙️ Technology Stack
 
-## Stage 1 — Document Ingestion
-
-The platform accepts:
-
-* PDF documents
-* Images
-* Scanned reports
-* Technical manuals
-* Research papers
-
-Each upload is assigned to an authenticated user, ensuring complete tenant isolation.
-
----
-
-## Stage 2 — Dual Extraction Engine
-
-Instead of relying on a single parser, two specialized extraction engines run together.
-
-### PyMuPDF
-
-Responsible for:
-
-* High-fidelity text extraction
-* Font metadata
-* Bounding box coordinates
-* Reading order
-* Document layout preservation
-
-### pdfplumber
-
-Responsible for:
-
-* Table extraction
-* Structured rows and columns
-* Spreadsheet-like content
-* Cell reconstruction
-
-Running both engines simultaneously significantly improves extraction quality across diverse document formats.
+| Layer | Technologies |
+|--------|--------------|
+| Backend | FastAPI |
+| Programming | Python 3.12 |
+| Vector Database | Qdrant |
+| Embeddings | BAAI BGE-M3 |
+| Vision Models | Gemini 2.5 Flash (OpenRouter) |
+| LLM Gateway | OpenRouter |
+| PDF Processing | PyMuPDF |
+| Containerization | Docker |
+| API | REST |
+| Environment | Docker Compose |
 
 ---
 
-## Stage 3 — Vision-Language Understanding
-
-Many enterprise documents contain information that cannot be extracted as text alone.
-
-Examples include:
-
-* Flowcharts
-* Architecture diagrams
-* Graphs
-* Engineering drawings
-* Infographics
-* Embedded images
-
-These visual components are automatically routed to an isolated **Gemma3:4B Vision-Language Model** running locally through **Ollama**.
-
-The model generates semantic descriptions that become part of the searchable knowledge base.
-
----
-
-## Stage 4 — Context Normalization
-
-All extracted information is merged into a unified representation containing:
-
-* Plain text
-* Tables
-* Visual descriptions
-* Metadata
-* Layout information
-
-The content is then cleaned and prepared for retrieval.
-
----
-
-## Stage 5 — Intelligent Chunking
-
-Instead of storing an entire document as one embedding, the platform splits information into semantically meaningful chunks.
-
-Benefits include:
-
-* Higher retrieval precision
-* Reduced token usage
-* Better contextual relevance
-* Faster inference
-
----
-
-## Stage 6 — Vector Embedding
-
-Each chunk is converted into a high-dimensional dense vector representation.
-
-Every vector stores:
-
-* Document ID
-* User ID
-* Chunk metadata
-* Source page
-* Original text
-* Visual descriptions
-
-This enables secure multi-user retrieval.
-
----
-
-## Stage 7 — Semantic Search
-
-When a user asks a question:
-
-1. The query is embedded.
-2. Qdrant performs cosine similarity search.
-3. Top relevant chunks are retrieved.
-4. Matching context is injected into the LLM prompt.
-
-This Retrieval-Augmented Generation (RAG) workflow minimizes hallucinations while improving answer quality.
-
----
-
-# 🔒 Multi-Tenant Security
-
-Every uploaded document belongs exclusively to its owner.
-
-The retrieval pipeline automatically filters vectors using:
+# 🔍 Core Pipeline
 
 ```
-user_id
-```
-
-This guarantees that:
-
-* User A cannot retrieve User B's documents.
-* Context isolation is enforced at the vector database level.
-* Authentication and retrieval remain tightly coupled.
-
----
-
-# 🛠 Technology Stack
-
-## Backend
-
-| Technology  | Purpose                                     |
-| ----------- | ------------------------------------------- |
-| Python 3.11 | Core programming language                   |
-| FastAPI     | High-performance asynchronous API framework |
-| SQLAlchemy  | ORM for relational database management      |
-| SQLite      | Persistent storage                          |
-| Pydantic    | Request validation and serialization        |
-| JWT         | Stateless authentication                    |
-| scrypt      | Secure password hashing                     |
-
----
-
-## AI & Retrieval
-
-| Technology        | Purpose                        |
-| ----------------- | ------------------------------ |
-| Ollama            | Local LLM/VLM inference engine |
-| Gemma3:4B         | Vision-Language Model          |
-| Qdrant            | Vector database                |
-| Dense Embeddings  | Semantic retrieval             |
-| Cosine Similarity | Nearest-neighbor search        |
-
----
-
-## Document Processing
-
-| Library    | Purpose                               |
-| ---------- | ------------------------------------- |
-| PyMuPDF    | Text extraction with layout awareness |
-| pdfplumber | Table extraction                      |
-| Pillow     | Image preprocessing                   |
-
----
-
-## Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-* Soft-UI Dashboard
-* Responsive Design
-* Dark / Light Theme
-* Hardware-accelerated image rendering
-
----
-
-# 🔐 Authentication Flow
-
-```
-User Login
-      │
-Password
-      │
-scrypt Hash Verification
-      │
-JWT Token Issued
-      │
-Protected API Routes
-      │
-Authenticated Upload
-      │
-User-Isolated Retrieval
+Document Upload
+        │
+        ▼
+PDF Parsing
+        │
+        ▼
+Text + Image Separation
+        │
+        ▼
+Text Chunking
+        │
+        ▼
+Embedding Generation
+        │
+        ▼
+Vector Storage (Qdrant)
+        │
+        ▼
+User Query
+        │
+        ▼
+Semantic Retrieval
+        │
+        ▼
+Context Injection
+        │
+        ▼
+LLM Response
 ```
 
 ---
 
-# 🌐 Cross-Browser Engineering
+# ✨ Engineering Highlights
 
-One of the project's engineering challenges involved browser rendering inconsistencies.
+## Memory-Efficient Streaming
 
-Issues addressed include:
+Large documents are streamed directly into storage buffers rather than being fully loaded into RAM, enabling stable processing of enterprise-scale files.
 
-* Chrome rendering behavior
-* Brave Shields restrictions
-* Scroll event inconsistencies
-* Image transform limitations
-* Browser sandbox isolation
+---
 
-The solution migrated client-side state management into a centralized server cache, ensuring synchronized sessions and consistent rendering across browsers.
+## Multimodal AI Pipeline
+
+Unlike conventional RAG systems that process only text, this platform understands visual information including diagrams, charts, engineering illustrations, and embedded images.
+
+---
+
+## Cloud-Native AI Orchestration
+
+All AI workloads are routed through OpenRouter, enabling easy switching between state-of-the-art models without changing application logic.
+
+---
+
+## High-Performance Retrieval
+
+- Dense vector embeddings
+- Semantic ranking
+- Fast similarity search
+- Context-aware retrieval
+
+---
+
+## Production-Oriented Design
+
+- Stateless backend
+- Environment-based configuration
+- Dockerized deployment
+- Modular architecture
+- Service separation
+- Scalable API layer
 
 ---
 
 # 📂 Project Structure
 
 ```text
-project/
+Multimodal-Document-Intelligence/
 │
-├── backend/
-│   ├── api/
-│   ├── auth/
-│   ├── database/
-│   ├── models/
+├── Backend/
 │   ├── services/
-│   ├── rag/
-│   ├── embeddings/
-│   ├── vector_db/
-│   └── main.py
+│   │   ├── pdf_parser.py
+│   │   ├── vision_processor.py
+│   │   ├── chunker.py
+│   │   ├── embedder.py
+│   │   └── vector_store.py
+│   │
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
 │
-├── frontend/
+├── Frontend/
+│   ├── index.html
+│   ├── dashboard.html
 │   ├── css/
 │   ├── js/
-│   ├── assets/
-│   └── index.html
-│
-├── uploads/
-│
-├── qdrant_storage/
+│   └── assets/
 │
 ├── docker-compose.yml
-│
-├── requirements.txt
-│
+├── .env
 └── README.md
 ```
 
 ---
 
-# 🚀 Getting Started
-
-## Prerequisites
-
-* Docker Engine
-* Docker Compose
-* Python 3.11
-* Ollama
-
----
-
-## 1. Install Ollama
+# 🏃 Quick Start
 
 ```bash
-ollama pull gemma3:4b
-```
-
----
-
-## 2. Clone Repository
-
-```bash
-git clone <repository-url>
+git clone https://github.com/<username>/multimodal-document-intelligence.git
 
 cd multimodal-document-intelligence
+
+docker-compose up --build
 ```
+
+The application will start the complete backend stack including:
+
+- FastAPI API
+- Qdrant Vector Database
+- Document Processing Pipeline
+- Frontend Dashboard
 
 ---
 
-## 3. Start Services
+# 📊 Performance Characteristics
 
-```bash
-docker compose up --build
-```
-
----
-
-## 4. Run Backend
-
-```bash
-uvicorn main:app --reload
-```
-
----
-
-## 5. Open Application
-
-```
-http://localhost:8000
-```
+| Capability | Description |
+|------------|-------------|
+| PDF Processing | High-throughput extraction |
+| Image Analysis | Cloud multimodal inference |
+| Retrieval | Semantic vector search |
+| Memory Usage | Streaming architecture |
+| Scalability | Containerized microservices |
+| Deployment | Docker Compose |
+| Search | Context-aware retrieval |
+| API | RESTful FastAPI |
 
 ---
 
-# 📈 Future Enhancements
+# 🎯 Use Cases
 
-* Hybrid BM25 + Dense Retrieval
-* OCR fallback using PaddleOCR
-* Streaming LLM responses
-* Redis distributed caching
-* PostgreSQL production deployment
-* Kubernetes orchestration
-* GPU inference optimization
-* Role-based access control (RBAC)
-* Multi-document conversations
-* Citation highlighting
-* Knowledge graph integration
+- Enterprise Knowledge Management
+- Legal Document Analysis
+- Research Paper Intelligence
+- Technical Documentation Search
+- Engineering Drawing Interpretation
+- Financial Report Analysis
+- Standard Operating Procedure Search
+- Internal Company Knowledge Base
 
 ---
 
-# 💼 Why This Project Stands Out
+# 🔒 Security
 
-Unlike typical academic RAG demonstrations, this project emphasizes production engineering principles:
+- Environment-based secrets
+- No hardcoded credentials
+- Stateless API design
+- Secure cloud inference routing
+- Container isolation
+- Configurable deployment environments
 
-* Multimodal document understanding
-* Layout-aware extraction
-* Local Vision-Language inference
-* Secure multi-tenant retrieval
-* Asynchronous backend architecture
-* Cross-browser compatibility engineering
-* Retrieval-grounded AI responses
-* Modular and scalable system design
+---
 
-The platform showcases practical skills across **Generative AI**, **Retrieval-Augmented Generation**, **Computer Vision**, **Backend Engineering**, **Vector Databases**, **Authentication**, and **Full-Stack Development**, making it a strong portfolio project for **AI Engineer**, **Machine Learning Engineer**, **LLM Engineer**, and **Generative AI Developer** roles.
+# 💡 Future Enhancements
+
+- OCR for scanned documents
+- Multi-document reasoning
+- Hybrid lexical + vector search
+- Authentication & RBAC
+- Streaming AI responses
+- Multi-tenant collections
+- Citation highlighting
+- Agentic document workflows
+- Kubernetes deployment
+- CI/CD automation
+
+---
+
+# 📈 Why This Project Stands Out
+
+This project demonstrates practical experience with several technologies currently adopted in modern AI engineering teams:
+
+- Retrieval-Augmented Generation (RAG)
+- Multimodal AI Systems
+- Vector Databases
+- Production FastAPI Development
+- Cloud AI Orchestration
+- Dockerized Infrastructure
+- Semantic Search
+- Microservice Design
+- Enterprise Document Intelligence
+- Large Language Model Integration
+
+Rather than being a proof of concept, the system is architected as a scalable, modular foundation for enterprise document intelligence applications.
 
 ---
 
 # 👨‍💻 Author
 
-**Dhaksin Kaarthick**
+**Dhaksin Kaarthick S U**
 
-If you found this project interesting, feel free to ⭐ the repository and connect for discussions on AI, Large Language Models, Retrieval-Augmented Generation, and Multimodal Intelligence.
+AI Engineer | Backend Developer | Cloud & Generative AI Enthusiast
+
+Interested in building production-ready AI systems that combine scalable backend engineering with modern LLM architectures, multimodal intelligence, and cloud-native deployment.
