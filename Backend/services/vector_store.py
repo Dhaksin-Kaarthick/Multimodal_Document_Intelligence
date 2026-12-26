@@ -38,7 +38,7 @@ def upsert_chunks_to_db(client: QdrantClient, document_id: str, embedded_chunks:
                 vector=chunk["vector"],
                 payload={
                     "document_id": document_id,
-                    "user_id": chunk.get("user_id", "default-dev-tenant-id"),
+                    "user_id": chunk["user_id"],
                     "page": chunk["page"],
                     "content": chunk["content"]
                 }

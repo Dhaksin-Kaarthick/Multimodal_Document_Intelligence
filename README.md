@@ -257,7 +257,7 @@ Multimodal-Document-Intelligence/
 │   └── assets/
 │
 ├── docker-compose.yml
-├── .env
+├── .env.example
 └── README.md
 ```
 
@@ -270,8 +270,18 @@ git clone https://github.com/<username>/multimodal-document-intelligence.git
 
 cd multimodal-document-intelligence
 
+cp .env.example .env
+
 docker-compose up --build
 ```
+
+Before starting, open `.env` and set your OpenRouter API key and a random `JWT_SECRET`. You can generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Then open the frontend, create an account and sign in.
 
 The application will start the complete backend stack including:
 

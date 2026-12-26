@@ -714,14 +714,6 @@
           return alert("Please enter both your email address and password.");
         }
 
-        if (emailInput === "admin" && passwordInput === "password123") {
-          localStorage.setItem("mdi_jwt_token", "mock-dev-token-string");
-          localStorage.setItem("mdi_username", "admin");
-          // FIXED: Route explicitly to dashboard.html workspace
-          window.location.href = "dashboard.html";
-          return;
-        }
-
         try {
           // FIXED: Swapped hardcoded localhost endpoint string for the production cloud variable path mapping
           const response = await fetch(`${backendBaseUrl}/auth/login`, {

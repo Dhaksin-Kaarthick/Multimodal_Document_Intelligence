@@ -30,6 +30,16 @@ from services.table_extractor import extract_tables_from_pdf
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
+# --- LOGIN TOKEN SETTINGS ---
+# The signing key comes from the environment and must never be committed.
+JWT_SECRET = os.getenv("JWT_SECRET", "")
+JWT_ALGORITHM = "HS256"
+TOKEN_LIFETIME = datetime.timedelta(hours=24)
+
+if len(JWT_SECRET) < 32:
+    raise RuntimeError(
+        "JWT_SECRET must be set to a random value of at least 32 characters. See .env.example.")
+
 UPLOAD_DIR = "uploads"
 if not os.path.exists(UPLOAD_DIR):
     os.makedirs(UPLOAD_DIR)
@@ -125,17 +135,20 @@ def verify_password_native(password: str, stored_hash: str) -> bool:
 # --- AUTH VERIFIER GUARD ---
 
 
+def create_access_token(user_id: str) -> str:
+    expires_at = datetime.datetime.now(datetime.timezone.utc) + TOKEN_LIFETIME
+    return jwt.encode({"sub": user_id, "exp": expires_at}, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
 def get_current_user_id(authorization: str = Header(None)) -> str:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(
             status_code=401, detail="Missing or malformed authorization credentials.")
     token = authorization.split(" ")[1]
-    if token in ["mock-dev-token-string", "null", "undefined"]:
-        return "default-dev-tenant-id"
     try:
-        payload = jwt.decode(
-            token, "DI_ENTERPRISE_SUPER_SECRET_KEY_2026", algorithms=["HS256"])
-        return payload.get("sub")
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[
+                             JWT_ALGORITHM], options={"require": ["sub", "exp"]})
+        return payload["sub"]
     except jwt.PyJWTError:
         raise HTTPException(
             status_code=401, detail="Invalid token transmission signatures.")
@@ -202,21 +215,13 @@ async def register_user(user: UserAuthModel):
 
 @app.post("/auth/login")
 async def login_user(user: UserAuthModel):
-    now_epoch = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
-    exp_epoch = now_epoch + (24 * 3600)
-    if user.username == "admin" and user.password == "password123":
-        token = jwt.encode({"sub": "default-dev-tenant-id", "exp": exp_epoch},
-                           "DI_ENTERPRISE_SUPER_SECRET_KEY_2026", algorithm="HS256")
-        return {"token": token, "username": "admin"}
     with SessionLocal() as db:
         db_record = db.query(UserDBModel).filter(
             UserDBModel.username == user.username).first()
         if not db_record or not verify_password_native(user.password, db_record.hashed_password):
             raise HTTPException(
                 status_code=401, detail="Incorrect email address or password.")
-        token = jwt.encode({"sub": db_record.user_id, "exp": exp_epoch},
-                           "DI_ENTERPRISE_SUPER_SECRET_KEY_2026", algorithm="HS256")
-        return {"token": token, "username": db_record.username}
+        return {"token": create_access_token(db_record.user_id), "username": db_record.username}
 
 # --- CROSS-BROWSER MULTI-TENANT HISTORY SYNC ROUTES ---
 
