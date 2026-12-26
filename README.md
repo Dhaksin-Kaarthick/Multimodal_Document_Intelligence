@@ -49,7 +49,7 @@ Supports:
 - Technical illustrations
 - Standalone images inside PDFs
 
-Images are securely routed through OpenRouter to state-of-the-art multimodal models for contextual understanding.
+Images are described by Gemma 3, running locally through Ollama, so they can be searched alongside the text.
 
 ---
 
@@ -123,7 +123,7 @@ Features include:
           └────────────┬────────────┘
                        ▼
             OpenRouter AI Gateway
-        (Embeddings + Vision Models)
+        (Embeddings + LLM Answers)
                        │
                        ▼
             Qdrant Vector Database
@@ -148,7 +148,7 @@ Features include:
 | Programming | Python 3.12 |
 | Vector Database | Qdrant |
 | Embeddings | BAAI BGE-M3 |
-| Vision Models | Gemini 2.5 Flash (OpenRouter) |
+| Vision Model | Gemma 3 4B (Ollama) |
 | LLM Gateway | OpenRouter |
 | PDF Processing | PyMuPDF |
 | Containerization | Docker |
@@ -208,7 +208,7 @@ Unlike conventional RAG systems that process only text, this platform understand
 
 ## Cloud-Native AI Orchestration
 
-All AI workloads are routed through OpenRouter, enabling easy switching between state-of-the-art models without changing application logic.
+Embeddings and answers are routed through OpenRouter, enabling easy switching between state-of-the-art models without changing application logic.
 
 ---
 
